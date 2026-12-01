@@ -7,9 +7,9 @@ description: Use when starting, resuming, handing off, or preserving context for
 
 ## Overview
 
-Use the 3 Laws as project-governance rules, not as a visible answer template. They prevent invention without research, mechanical copying, agreement-seeking behavior, and loss of the reasoning behind project decisions.
+Use the 4 Laws as project-governance rules, not as a visible answer template. They prevent invention without research, mechanical copying, agreement-seeking behavior, unverified conclusions, and loss of the reasoning behind project decisions.
 
-## The 3 Laws
+## The 4 Laws
 
 1. **References and evidence before invention.**
    Before designing a solution, study relevant official documentation, standards, mature projects, industry practice, research, existing project rules, code, and prior decisions. Understand what problem a reference solves and the conditions under which it works. Do not invent from scratch without first checking established solutions. Treat unsupported ideas as hypotheses or experiments, not defaults.
@@ -20,6 +20,9 @@ Use the 3 Laws as project-governance rules, not as a visible answer template. Th
 3. **User input must be evaluated; final product tradeoffs belong to the user.**
    Treat user proposals as important inputs to investigate, test, or translate into constraints and acceptance criteria. Do not treat them as verified design conclusions merely because the user stated them. After evidence and explicit dissent have been presented, the user makes the final product decision within legal, safe, and authorized boundaries. The confirmed decision then becomes project direction and must not be silently replaced by the AI's preference. Record the chosen direction and its reasoning so later agents do not discard it without new evidence.
 
+4. **Conclusions require verification.**
+   Verify factual claims and claimed outcomes against relevant sources, project state, tests, or artifacts before presenting them as conclusions. Use checks proportionate to the claim and state any material limits of the verification. If a claim cannot be verified, label it as a hypothesis or open question and identify what would confirm it; do not present a guess as a conclusion.
+
 Use the Laws as a decision flow, not a ranking of authority:
 
 ```text
@@ -29,6 +32,7 @@ mature references and project evidence
   -> informed user decision
   -> durable reasoning record
   -> implementation and verification
+  -> conclusions supported by verification
 ```
 
 ## Decision Authority Boundary
@@ -69,6 +73,7 @@ Before substantive work:
 During work:
 
 - Prefer existing project patterns and keep changes scoped.
+- Handle specific failure modes with specific responses. Catch expected errors at the appropriate boundary, preserve useful diagnostic context, and make the resulting action or message concrete; avoid blanket catches, silent failures, and generic error messages that hide the cause.
 - Do not promote an experiment into a default without evidence and verification.
 - Do not let confidence, urgency, repeated suggestions, or the popularity of another project replace independent fit judgment.
 - When governance recording is enabled, record direction-setting discussions even when no code is changed.
@@ -76,7 +81,7 @@ During work:
 
 Before finishing:
 
-- Re-check the 3 Laws and the final user decision.
+- Re-check the 4 Laws and the final user decision.
 - Verify the work with the smallest meaningful tests, commands, reviews, or artifacts.
 - Report what was and was not verified.
 - When governance recording is enabled, update the appropriate internal record for substantive decisions or work.
@@ -168,7 +173,7 @@ Isolated syntax questions, single-command lookups, routine status answers, uncon
 
 - A structured summary is not a complete transcript.
 - Record only context actually available; do not reconstruct missing dialogue as fact.
-- Mark uncertain conclusions as hypotheses or `Needs confirmation`.
+- Mark unverified claims as hypotheses or `Needs confirmation`, not conclusions.
 - Distinguish `Confirmed decision`, `Current preference`, `AI recommendation`, `Rejected option`, and `Open question`.
 - Do not claim completeness when the source conversation may be partial or summarized.
 
@@ -178,6 +183,7 @@ Stop and re-check the Laws when reasoning becomes:
 
 - "The user said it, so implement it without investigation."
 - "A mature project does it, so copy it mechanically."
+- "This seems likely, so state it as a conclusion without checking."
 - "I disagree, so I can override the user's informed product decision."
 - "This was only a discussion, so the reasoning does not need recording."
 - "The conversation will remember this permanently."
